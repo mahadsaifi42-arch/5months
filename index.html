@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- Essential for mobile responsiveness -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Fatima</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts for better font choices on mobile -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@404;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="heart-background"></div>
+
+    <!-- Page 1: Welcome Screen -->
+    <div id="page1" class="page active">
+        <div class="content-wrapper">
+            <div class="envelope-icon" onclick="nextPage()">💌</div>
+            <p class="tap-text">Tap to begin our story</p>
+        </div>
+    </div>
+
+    <!-- Page 2: Rexx's Emotional Message -->
+    <div id="page2" class="page">
+        <div class="content-wrapper">
+            <p class="message-text">
+                Fatima,<br><br>
+                Jab main pichle paanch mahino ko dekhta hoon, toh ek sukoon sa milta hai. Apka mere saath hona... yeh ek aisi cheez hai jise main har roz mehsoos karta hoon aur uski qadar karta hoon. Har din apke saath, ek naya rang le aata hai meri zindagi mein, aur main us har rang ko apne andar mehfooz rakhta hoon. Apki muskurahat, apka saath, yeh sab mere liye bahut khaas hai. Aur main jaanta hoon ki yeh toh bas shuruaat hai... aage aur bhi khoobsurat pal aane wale hain hamare safar mein. Is safar ko main hamesha apke saath dekhna chahta hoon, ek dum shaanti aur pyaar ke saath.
+            </p>
+            <button class="next-button" onclick="nextPage()">Next</button>
+        </div>
+    </div>
+
+    <!-- Page 3: Question Page -->
+    <div id="page3" class="page">
+        <div class="content-wrapper">
+            <p class="question-text">Sach me batao… aisi koi ek baat jo ap mujhe kabhi nahi bata paayi.</p>
+            <button class="option-button" onclick="handleQuestion(true)">Haan batana hai</button>
+            <button class="option-button" onclick="handleQuestion(false)">Nahi, kuch nahi batana</button>
+            <p id="question-response" class="hidden response-text"></p>
+            <button id="question-next-button" class="next-button hidden" onclick="nextPage()">Next</button>
+        </div>
+    </div>
+
+    <!-- Page 4: 5 Months Celebration -->
+    <div id="page4" class="page">
+        <div class="content-wrapper">
+            <h1 class="celebration-heading">5 Months</h1>
+            <div class="cake-container">
+                <span class="cake-emoji">🎂</span>
+                <p id="cake-animation-text" class="animation-text hidden"></p>
+            </div>
+            <button class="next-button" onclick="nextPage()">Next</button>
+        </div>
+    </div>
+
+    <!-- Page 5: Final Gift -->
+    <div id="page5" class="page">
+        <div class="content-wrapper">
+            <div class="gift-box" onclick="openGift()">🎁</div>
+            <p id="final-message" class="message-text hidden">
+                Fatima,<br><br>
+                In paanch mahino ne mujhe sikhaya hai ki saccha saath kya hota hai. Apke saath har din, har pal ek nayi khushi deta hai. Jab main apke saath hota hoon, toh sab kuch theek lagta hai, jaise duniya mein koi pareshaani nahi. Apne mere har din ko behtar banaya hai, aur main uske liye apka shukraguzar hoon. Main hamesha apka saath dena chahta hoon, apke sapno ko poora karne mein apka saathi banna chahta hoon. Yeh toh bas shuruaat hai hamare is khoobsurat safar ki, aur main use puri zindagi apke saath jeena chahta hoon, ek dum shaanti aur samman ke saath. Ap hi meri sabse pyaari dost hain, aur hameska rahengi. Happy 5 Months, Fatima.
+            </p>
+            <button id="final-next-button" class="next-button hidden" onclick="nextPage()">Next</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

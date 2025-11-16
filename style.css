@@ -1,0 +1,279 @@
+/* style.css */
+
+/* Basic Mobile-First Styling */
+body {
+    margin: 0;
+    font-family: 'Montserrat', sans-serif;
+    background-color: #fff;
+    overflow: hidden;
+    color: #333;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    -webkit-tap-highlight-color: transparent;
+    /* FIX: Ensure body takes full width to center content */
+    width: 100vw;
+}
+
+/* Floating Hearts Background */
+.heart-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%; /* FIX: Ensure background covers full width */
+    height: 100%;
+    overflow: hidden;
+    z-index: -1;
+    /* FIX: Add a few more fixed hearts for better initial distribution */
+}
+
+/* Dynamically generated hearts will use this style */
+.floating-heart {
+    position: absolute;
+    bottom: -30px;
+    transform: rotate(-45deg);
+    border-radius: 50% 50% 0 0;
+    opacity: 0;
+    /* Keyframe animation moved here for dynamic hearts */
+    animation: floatHeart 15s infinite ease-in-out;
+    pointer-events: none;
+}
+.floating-heart::before, .floating-heart::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-color: inherit;
+    border-radius: 50%;
+}
+.floating-heart::before {
+    left: -50%;
+}
+.floating-heart::after {
+    top: -50%;
+}
+/* Keyframe animation for floating hearts */
+@keyframes floatHeart {
+    0% { transform: translateY(0) rotate(-45deg) scale(0); opacity: 0; }
+    20% { opacity: 0.8; }
+    80% { opacity: 0.8; }
+    100% { transform: translateY(-100vh) rotate(-45deg) scale(1.2); opacity: 0; }
+}
+
+
+/* General Page Styling */
+.page {
+    position: absolute; /* Pages are positioned absolutely, this is fine */
+    width: 90%; /* FIX: Ensure content takes ample width on mobile */
+    max-width: 400px; /* Max-width is good for larger screens */
+    height: 90vh;
+    background-color: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    box-sizing: border-box;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
+    /* transform: translateX(100%);  This is for page transitions, keep it */
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    border-radius: 15px;
+    /* FIX: Make sure the page itself is centered within the body's flex context */
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%); /* Center horizontally and vertically */
+    /* Remove the initial translateX(100%) from here for initial centering */
+}
+
+/* Page transitions: Add this back */
+.page.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, -50%); /* Ensure it stays centered */
+}
+
+/* When pages slide for transition */
+.page[style*="translateX(-100%)"] {
+    transform: translate(-100%, -50%); /* Slide left, keep vertical center */
+}
+.page[style*="translateX(100%)"] {
+    transform: translate(100%, -50%); /* Slide right, keep vertical center */
+}
+
+
+.content-wrapper {
+    text-align: center;
+    width: 100%; /* FIX: Ensure wrapper takes full available width inside .page */
+    max-width: 300px;
+    padding: 20px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.85);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+}
+
+/* Existing styles for other elements are mostly fine for mobile-first */
+.envelope-icon {
+    font-size: 80px;
+    cursor: pointer;
+    transition: transform 0.3s ease-in-out;
+    display: inline-block;
+    padding: 10px;
+    margin: -10px;
+}
+.envelope-icon:active {
+    transform: scale(1.1);
+}
+.tap-text {
+    margin-top: 15px;
+    font-size: 15px;
+    color: #777;
+}
+
+.message-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    line-height: 1.7;
+    color: #444;
+    text-align: left;
+    margin-bottom: 30px;
+    padding: 0 10px;
+}
+
+.next-button,
+.option-button {
+    background-color: #FFC0CB;
+    color: white;
+    border: none;
+    padding: 14px 28px;
+    border-radius: 30px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    margin-top: 20px;
+    box-shadow: 0 4px 10px rgba(255, 192, 203, 0.4);
+    -webkit-tap-highlight-color: transparent;
+}
+
+.next-button:active,
+.option-button:active {
+    background-color: #FF69B4;
+    transform: translateY(-1px) scale(0.98);
+    box-shadow: 0 3px 8px rgba(255, 105, 180, 0.5);
+}
+@media (hover: hover) and (pointer: fine) {
+    .next-button:hover,
+    .option-button:hover {
+        background-color: #FF69B4;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 15px rgba(255, 105, 180, 0.5);
+    }
+}
+
+.option-button {
+    display: block;
+    width: calc(100% - 40px);
+    margin: 15px auto;
+}
+
+.question-text {
+    font-size: 18px;
+    font-weight: 500;
+    margin-bottom: 25px;
+    color: #333;
+}
+.response-text {
+    margin-top: 20px;
+    font-size: 17px;
+    color: #007bff;
+    font-weight: 600;
+}
+.hidden {
+    display: none;
+}
+
+.celebration-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    color: #E91E63;
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+.cake-container {
+    margin: 30px 0;
+    position: relative;
+}
+.cake-emoji {
+    font-size: 90px;
+    display: inline-block;
+    transition: transform 0.5s ease-out;
+}
+.animation-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 22px;
+    font-weight: bold;
+    color: #FF69B4;
+    opacity: 0;
+    transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
+}
+
+.gift-box {
+    font-size: 90px;
+    cursor: pointer;
+    transition: transform 0.3s ease-in-out;
+    margin-bottom: 30px;
+    padding: 10px;
+    margin: -10px;
+}
+.gift-box:active {
+    transform: scale(1.1);
+}
+#final-message {
+    text-align: center;
+}
+
+.popup {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: rgba(255, 255, 255, 0.98);
+    padding: 25px 35px;
+    border-radius: 15px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+    z-index: 1000;
+    text-align: center;
+    font-size: 17px;
+    color: #E91E63;
+    font-weight: 600;
+    animation: fadeInScale 0.3s ease-out forwards;
+    max-width: 80%;
+    box-sizing: border-box;
+}
+
+.popup button {
+    background-color: #FFC0CB;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 20px;
+    margin-top: 20px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.2s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.popup button:active {
+    background-color: #FF69B4;
+}
+@media (hover: hover) and (pointer: fine) {
+    .popup button:hover {
+        background-color: #FF69B4;
+    }
+}
